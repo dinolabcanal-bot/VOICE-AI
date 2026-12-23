@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o VoiceAI.zip
+      - run: sed -i "s/com.voiceai.app'; minSdk/com.voiceai.app2'; minSdk/" VoiceAI/app/build.gradle
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
